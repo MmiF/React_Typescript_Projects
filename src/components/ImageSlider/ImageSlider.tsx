@@ -22,6 +22,10 @@ function ImageSlider({ imgPromise }: FetchImgPropsInterface) {
       return (prevIdx = (prevIdx - 1 + imgDataArr.length) % imgDataArr.length);
     });
   };
+  const changeImgWIndicator = (idx: number) => {
+    setCurrentImg(idx);
+  };
+
   console.log(currentImg);
 
   return (
@@ -62,6 +66,7 @@ function ImageSlider({ imgPromise }: FetchImgPropsInterface) {
           imgDataArr.map((_, idx) => {
             return (
               <button
+                onClick={() => changeImgWIndicator(idx)}
                 key={idx}
                 className={` ${currentImg === idx ? `bg-white` : `bg-slate-400`} cursor-pointer h-5 w-5 rounded-full ml-3`}
               ></button>
