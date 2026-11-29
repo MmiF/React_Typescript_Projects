@@ -1,6 +1,6 @@
 import { useState, use } from "react";
 
-import { type FetchImageType } from "../../App";
+import { type FetchImageType } from "./fetchImg";
 
 import { BsArrowLeft, BsArrowRight } from "react-icons/bs";
 
@@ -26,7 +26,7 @@ function ImageSlider({ imgPromise }: FetchImgPropsInterface) {
     setCurrentImg(idx);
   };
 
-  console.log(currentImg);
+  // console.log(currentImg);
 
   return (
     <section className="w-190 h-113 flex justify-center relative mx-auto">
@@ -45,7 +45,7 @@ function ImageSlider({ imgPromise }: FetchImgPropsInterface) {
               <img
                 src={img.download_url}
                 alt={`Picsum pic ${img.id}`}
-                className={`${currentImg === idx ? `block` : `hidden`} border border-slate-400 rounded-md w-full h-full object-cover`}
+                className={`${currentImg === idx ? `block border border-slate-400` : `hidden`} rounded-md w-full h-full object-cover`}
               />
             </div>
           );
@@ -61,6 +61,7 @@ function ImageSlider({ imgPromise }: FetchImgPropsInterface) {
           <BsArrowRight />
         </button>
       )}
+      {/* Indicators */}
       <div className="indicator-container flex absolute -bottom-10">
         {imgDataArr.length > 0 &&
           imgDataArr.map((_, idx) => {
