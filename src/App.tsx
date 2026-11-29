@@ -1,81 +1,80 @@
-import { Suspense, Component } from "react";
+// React
+import { useState } from "react";
+// React-Router
+import { BrowserRouter, Route, Routes, NavLink, Link } from "react-router";
+// Data
+import { PROJECTS } from "./projects";
+// Components
+import { HomePage } from "./pages/HomePage";
+// Icons
+import { GiHamburgerMenu } from "react-icons/gi";
 
-import ImageSlider from "./components/ImageSlider/ImageSlider";
-
-import { FaArrowsRotate } from "react-icons/fa6";
-
-export type FetchImageType = {
-  id: number;
-  download_url: string;
-};
-// const url: string = "https://picsum.photos/v2/list?page=65&limit=10";
-
-async function fetchImgArr(
-  pageNum: string,
-  limit: string,
-): Promise<FetchImageType[]> {
-  const response = await fetch(
-    `https://picsum.photos/v2/list?page=${pageNum}&limit=${limit}`,
+function NotFoundPage() {
+  return (
+    <section>
+      <h1>Page not Found</h1>
+      <p>That route does not exist in this project hub.</p>
+      <Link to="/">Back to all projects</Link>
+    </section>
   );
-  if (!response.ok) {
-    throw new Error(`HTTP Error, status: ${response.status}`);
-  }
-  const data: FetchImageType[] = await response.json();
-  return data;
 }
-
-const getImgFromAPI = fetchImgArr("65", "5");
-
-interface ErrorBoundaryProps {
-  children: React.ReactNode;
-}
-interface ErrorBoundaryState {
-  hasError: boolean;
-  error: Error | null;
-}
-
-class ImgErrorBoundary extends Component<
-  ErrorBoundaryProps,
-  ErrorBoundaryState
-> {
-  public state: ErrorBoundaryState = {
-    hasError: false,
-    error: null,
-  };
-  public static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    return { hasError: true, error };
-  }
-  public render(): React.ReactNode {
-    if (this.state.hasError) {
-      return (
-        <div>
-          <p>Failed to load images:</p>
-          <p>{this.state.error?.message}</p>
-        </div>
-      );
-    }
-    return this.props.children;
-  }
-}
-
+// FC
 function App() {
-  console.log(getImgFromAPI);
+  const [isHideMenu, setIsHideMenu] = useState<boolean>(false);
+  const handleHideMenu = (): void => {
+    setIsHideMenu((prevVal) => !prevVal);
+  };
+  // set class for Active Link
+  const navLinkClass = ({ isActive }: { isActive: boolean }): string => {
+    return `mt-4 w-fit transition-colors ${isActive ? `text-red-400 font-bold` : `text-slate-300 hover:text-white`}`;
+  };
+
   return (
     <>
-      <h1 className="text-5xl">this is from App</h1>
-      <ImgErrorBoundary>
-        <Suspense
-          fallback={
-            <div className="flex justify-center mt-15">
-              <span>
-                <FaArrowsRotate className="text-5xl animate-spin text-yellow-300" />
-              </span>
-            </div>
-          }
+      <BrowserRouter>
+        <header
+          className={`${isHideMenu ? `-translate-x-45` : ``} transition-all fixed bg-slate-800 w-60 h-full p-5 top-0 left-0`}
         >
-          <ImageSlider imgPromise={getImgFromAPI} />
-        </Suspense>
-      </ImgErrorBoundary>
+          <div className="flex items-center justify-between mb-5">
+            <h1 className="text-xl">Projects</h1>
+            <button
+              aria-label="Open sidebar"
+              aria-expanded={!isHideMenu}
+              onClick={handleHideMenu}
+            >
+              <GiHamburgerMenu
+                aria-hidden="true"
+                className="text-2xl cursor-pointer text-slate-400 hover:text-slate-100"
+              />
+            </button>
+          </div>
+          <nav className="flex flex-col">
+            <NavLink to="/" end className="w-fit">
+              Home
+            </NavLink>
+
+            {PROJECTS.map((project) => (
+              <NavLink
+                key={project.slug}
+                to={project.path}
+                className={navLinkClass}
+              >
+                {project.title}
+              </NavLink>
+            ))}
+          </nav>
+        </header>
+        <main className={`${isHideMenu ? `` : `ml-30`} `}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+
+            {PROJECTS.map(({ slug, path, Component }) => {
+              return <Route key={slug} path={path} element={<Component />} />;
+            })}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </main>
+      </BrowserRouter>
     </>
   );
 }
