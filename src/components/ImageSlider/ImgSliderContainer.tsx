@@ -7,8 +7,8 @@ import ImageSlider from "./ImageSlider";
 function ImgSliderContainer() {
   return (
     <>
-      <h2 className="text-5xl text-center my-4">Image slider</h2>
       <ImgErrorBoundary>
+        <h2 className="text-5xl text-center my-4">Image slider</h2>
         <Suspense
           fallback={
             <div className="flex justify-center mt-15">

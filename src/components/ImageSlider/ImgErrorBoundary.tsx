@@ -23,7 +23,7 @@ export class ImgErrorBoundary extends Component<
   public render(): React.ReactNode {
     if (this.state.hasError) {
       return (
-        <div>
+        <div className="p-10 [&>p]:text-4xl">
           <p>Failed to load images:</p>
           <p>{this.state.error?.message}</p>
         </div>

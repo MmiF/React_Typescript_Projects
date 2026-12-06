@@ -11,10 +11,15 @@ import { GiHamburgerMenu } from "react-icons/gi";
 
 function NotFoundPage() {
   return (
-    <section>
-      <h1>Page not Found</h1>
-      <p>That route does not exist in this project hub.</p>
-      <Link to="/">Back to all projects</Link>
+    <section className="ml-30 text-center p-3">
+      <h1 className="text-4xl">Page not Found</h1>
+      <p className="my-5">That route does not exist in this project hub :|</p>
+      <Link
+        to="/"
+        className="underline decoration-2 decoration-orange-400 hover:no-underline"
+      >
+        Back to all projects
+      </Link>
     </section>
   );
 }
@@ -32,48 +37,50 @@ function App() {
   return (
     <>
       <BrowserRouter>
-        <header
-          className={`${isHideMenu ? `-translate-x-45` : ``} transition-all fixed bg-slate-800 w-60 h-full p-5 top-0 left-0`}
-        >
-          <div className="flex items-center justify-between mb-5">
-            <h1 className="text-xl">Projects</h1>
-            <button
-              aria-label="Open sidebar"
-              aria-expanded={!isHideMenu}
-              onClick={handleHideMenu}
-            >
-              <GiHamburgerMenu
-                aria-hidden="true"
-                className="text-2xl cursor-pointer text-slate-400 hover:text-slate-100"
-              />
-            </button>
-          </div>
-          <nav className="flex flex-col">
-            <NavLink to="/" end className="w-fit">
-              Home
-            </NavLink>
-
-            {PROJECTS.map((project) => (
-              <NavLink
-                key={project.slug}
-                to={project.path}
-                className={navLinkClass}
+        <section className="ml-30">
+          <header
+            className={`${isHideMenu ? `-translate-x-45` : ``} transition-all fixed bg-slate-800 w-60 h-full p-5 top-0 left-0`}
+          >
+            <div className="flex items-center justify-between mb-5">
+              <h1 className="text-xl">Projects</h1>
+              <button
+                aria-label="Open sidebar"
+                aria-expanded={!isHideMenu}
+                onClick={handleHideMenu}
               >
-                {project.title}
+                <GiHamburgerMenu
+                  aria-hidden="true"
+                  className="text-2xl cursor-pointer text-slate-400 hover:text-slate-100"
+                />
+              </button>
+            </div>
+            <nav className="flex flex-col">
+              <NavLink to="/" end className="w-fit">
+                Home
               </NavLink>
-            ))}
-          </nav>
-        </header>
-        <main className={`${isHideMenu ? `` : `ml-30`} `}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
 
-            {PROJECTS.map(({ slug, path, Component }) => {
-              return <Route key={slug} path={path} element={<Component />} />;
-            })}
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </main>
+              {PROJECTS.map((project) => (
+                <NavLink
+                  key={project.slug}
+                  to={project.path}
+                  className={navLinkClass}
+                >
+                  {project.title}
+                </NavLink>
+              ))}
+            </nav>
+          </header>
+          <main className={`${isHideMenu ? `` : `ml-30`} `}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+
+              {PROJECTS.map(({ slug, path, Component }) => {
+                return <Route key={slug} path={path} element={<Component />} />;
+              })}
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </main>
+        </section>
       </BrowserRouter>
     </>
   );

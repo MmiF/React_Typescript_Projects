@@ -1,9 +1,9 @@
+// react
 import { useState, use } from "react";
-
-import { type FetchImageType } from "./fetchImg";
-
+// icons
 import { BsArrowLeft, BsArrowRight } from "react-icons/bs";
-
+// type
+import { type FetchImageType } from "./fetchImg";
 interface FetchImgPropsInterface {
   imgPromise: Promise<FetchImageType[]>;
 }
