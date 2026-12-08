@@ -1,6 +1,7 @@
 import { type ComponentType } from "react";
 
 import ImgSliderContainer from "./components/ImageSlider/ImgSliderContainer";
+import StarRatingContainer from "./components/StarRating/StarRatingContainer";
 
 export interface ProjectEntry {
   color?: string;
@@ -19,5 +20,12 @@ export const PROJECTS: ProjectEntry[] = [
     title: "Image Slider",
     description: "Carousel component with navigation and slide indicators :)",
     Component: ImgSliderContainer,
+  },
+  {
+    slug: "star-rating",
+    path: "/projects/star-rating",
+    title: "Star Rating",
+    description: "Star rating for set rating on something",
+    Component: StarRatingContainer,
   },
 ];
