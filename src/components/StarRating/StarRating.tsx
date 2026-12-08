@@ -23,6 +23,8 @@ function StarRating({ starCount }: StarRatingPropsType) {
       <h1 className="text-6xl text-center mt-5">Star Rating</h1>
       <article
         onMouseLeave={onMouseLeaveHandler}
+        role="radiogroup"
+        aria-label="rating"
         className="flex justify-center mt-20 gap-4"
       >
         {Array.from({ length: starCount }, (_, index) => {
@@ -33,6 +35,8 @@ function StarRating({ starCount }: StarRatingPropsType) {
               key={numOfStar}
               role="radio"
               type="button"
+              aria-label={`${numOfStar} of ${starCount} stars.`}
+              aria-checked={numOfStar <= rating}
               onClick={() => chooseRating(numOfStar)}
               onMouseEnter={() => chooseRatingOnHover(numOfStar)}
               className={`${isFilled ? `text-yellow-400` : ``} text-6xl cursor-pointer`}
