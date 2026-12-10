@@ -37,7 +37,7 @@ function App() {
   return (
     <>
       <BrowserRouter>
-        <section className="ml-30">
+        <section className={`${isHideMenu ? `ml-15` : `ml-60`} transition-all`}>
           <header
             className={`${isHideMenu ? `-translate-x-45` : ``} transition-all fixed bg-slate-800 w-60 h-full p-5 top-0 left-0`}
           >
@@ -70,7 +70,7 @@ function App() {
               ))}
             </nav>
           </header>
-          <main className={`${isHideMenu ? `` : `ml-30`} `}>
+          <main className={`${isHideMenu ? `` : ``} `}>
             <Routes>
               <Route path="/" element={<HomePage />} />
 
