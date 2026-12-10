@@ -2,6 +2,7 @@ import { type ComponentType } from "react";
 
 import ImgSliderContainer from "./components/ImageSlider/ImgSliderContainer";
 import StarRatingContainer from "./components/StarRating/StarRatingContainer";
+import BgChangerContainer from "./components/BgChanger/BgChangerContainer";
 
 export interface ProjectEntry {
   color?: string;
@@ -27,5 +28,12 @@ export const PROJECTS: ProjectEntry[] = [
     title: "Star Rating",
     description: "Star rating for set rating on something",
     Component: StarRatingContainer,
+  },
+  {
+    slug: "bg-changer",
+    path: "/projects/bg-changer",
+    title: "Bg Changer",
+    description: "Change background with hex & rgb color",
+    Component: BgChangerContainer,
   },
 ];
