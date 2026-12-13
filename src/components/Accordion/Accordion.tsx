@@ -32,6 +32,7 @@ function Accordion(): React.JSX.Element {
   const [singleSelect, setSingleSelect] = useState<number | null>(0);
   const [enableMultiSelection, setEnableMultiSelection] =
     useState<boolean>(false);
+  const [multiSelect, setMultiSelect] = useState<number[]>([]);
 
   const toggleSingleAccordion = (id: number) => {
     setSingleSelect((prevSelected) => {
@@ -39,10 +40,21 @@ function Accordion(): React.JSX.Element {
     });
   };
 
-  const toggleSelection = () => {
-    setEnableMultiSelection((prevVal) => !prevVal);
+  const toggleMultiAccordion = (id: number) => {
+    setMultiSelect((prevSelected) => {
+      if (prevSelected.includes(id)) {
+        return prevSelected.filter((item) => item !== id);
+      }
+      return [...prevSelected, id];
+    });
   };
 
+  const toggleSelection = () => {
+    setEnableMultiSelection((prevVal) => !prevVal);
+    setSingleSelect(null);
+    setMultiSelect([]);
+  };
+  // UI
   return (
     <section className="">
       <h1 className="text-center text-5xl py-5"> Accordion</h1>
@@ -62,18 +74,24 @@ function Accordion(): React.JSX.Element {
                 <li
                   key={item.id}
                   tabIndex={0}
-                  className={`focus:outline-rose-500 border-t border-l border-r nth-of-type-[3]:border-b w-5xl`}
+                  className={`my-4 focus:outline-rose-500 border-t border-l border-r w-5xl`}
                 >
                   <h2
-                    onClick={() => toggleSingleAccordion(item.id)}
+                    onClick={
+                      enableMultiSelection
+                        ? () => toggleMultiAccordion(item.id)
+                        : () => toggleSingleAccordion(item.id)
+                    }
                     className="flex justify-between py-4 px-8 cursor-pointer text-4xl border-b"
                   >
                     <span>{item.label}</span>
                     <span className="font-bold">
-                      {singleSelect === item.id ? "-" : "+"}
+                      {singleSelect === item.id || multiSelect.includes(item.id)
+                        ? "-"
+                        : "+"}
                     </span>
                   </h2>
-                  {singleSelect === item.id ? (
+                  {singleSelect === item.id || multiSelect.includes(item.id) ? (
                     <p className={`p-5 text-xl`}>{item.content}</p>
                   ) : null}
                 </li>
