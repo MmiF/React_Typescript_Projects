@@ -3,6 +3,7 @@ import { type ComponentType } from "react";
 import ImgSliderContainer from "./components/ImageSlider/ImgSliderContainer";
 import StarRatingContainer from "./components/StarRating/StarRatingContainer";
 import BgChangerContainer from "./components/BgChanger/BgChangerContainer";
+import AccordionContainer from "./components/Accordion/AccordionContainer";
 
 export interface ProjectEntry {
   color?: string;
@@ -35,5 +36,12 @@ export const PROJECTS: ProjectEntry[] = [
     title: "Bg Changer",
     description: "Change background with hex & rgb color",
     Component: BgChangerContainer,
+  },
+  {
+    slug: "accordion",
+    path: "projects/accordion",
+    title: "Accordion",
+    description: "A simple Accordion",
+    Component: AccordionContainer,
   },
 ];
