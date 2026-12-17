@@ -4,6 +4,7 @@ import ImgSliderContainer from "./components/ImageSlider/ImgSliderContainer";
 import StarRatingContainer from "./components/StarRating/StarRatingContainer";
 import BgChangerContainer from "./components/BgChanger/BgChangerContainer";
 import AccordionContainer from "./components/Accordion/AccordionContainer";
+import ProductSearchContainer from "./components/ProductSearch/ProductSearchContainer";
 
 export interface ProjectEntry {
   color?: string;
@@ -43,5 +44,12 @@ export const PROJECTS: ProjectEntry[] = [
     title: "Accordion",
     description: "A simple Accordion",
     Component: AccordionContainer,
+  },
+  {
+    slug: "product-search",
+    path: "projects/product-serach",
+    title: "Product Search",
+    description: "Get random products from API",
+    Component: ProductSearchContainer,
   },
 ];
